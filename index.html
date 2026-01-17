@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berkay Vuran | Multi Disciplinary Product Enthusiast</title>
+    <meta name="description" content="AI, telco, health, logistics ve proptech sektörlerinde 7+ yıllık deneyime sahip ürün yönetimi uzmanı">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #121218;
+            --bg-card: #1a1a24;
+            --text-primary: #e8e8f0;
+            --text-secondary: #9090a8;
+            --accent-primary: #ffd700;
+            --accent-secondary: #ffa500;
+            --border-color: rgba(255, 215, 0, 0.15);
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffa500 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(100px, 100px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-gold);
+            color: var(--bg-primary);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--accent-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            filter: grayscale(0) sepia(1) saturate(3) hue-rotate(20deg);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 8rem 0;
+            background: var(--bg-primary);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--gradient-gold);
+        }
+
+        .timeline-item {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            width: calc(50% - 40px);
+            transition: all 0.3s;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-primary);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            top: 0;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .company {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .role {
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .period {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 8rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .skill-level {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 0;
+            background: var(--bg-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 0;
+            background: var(--bg-secondary);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(10px);
+        }
+
+        .contact-item a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            text-align: center;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">BV</div>
+            <ul class="nav-links">
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımda</a></li>
+                <li><a href="#experience">Deneyim</a></li>
+                <li><a href="#skills">Yetenekler</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Berkay Vuran</h1>
+                <p class="hero-subtitle">Multi Disciplinary Product Enthusiast</p>
+                <p class="hero-description">
+                    AI'nın teknoloji ile ilişkimizi yeniden tanımladığı bir dünyada, tutkum akıllı ürünlerin gelecek nesline şekil vermekte yatıyor. 
+                    Konuşma ve üretici AI'nın gelişen alanlarına dalıyorum—sadece trendleri takip etmek için değil, onları belirlemek için. 
+                    Her proje, son teknoloji inovasyonu ölçülebilir iş etkisi yaratan anlamlı, gerçek dünya sonuçlarına dönüştürüyor.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">İletişime Geç</a>
+                    <a href="#about" class="btn btn-secondary">Daha Fazla Keşfet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">Neler Yapıyorum</h2>
+            <div class="about-grid">
+                <div class="about-card fade-in">
+                    <div class="card-icon">🚀</div>
+                    <h3 class="card-title">Ürün Yönetimi</h3>
+                    <p class="card-description">
+                        AI, telco, health, logistics ve proptech sektörlerinde 7+ yıllık deneyime sahip ürün tutkunuyum. 
+                        Ürün stratejisi, kullanıcı deneyimi tasarımı ve veri odaklı karar alma konularında uzmanlaştım.
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="card-icon">📊</div>
+                    <h3 class="card-title">Veri Analizi & İş Zekası</h3>
+                    <p class="card-description">
+                        İş zekası, veri analizi ve SQL yetkinliklerim ile veri odaklı bir zihniyete sahibim. 
+                        Kompleks veri setlerini anlamlı içgörülere dönüştürüyorum.
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="card-icon">🤖</div>
+                    <h3 class="card-title">AI & ML Uzmanlığı</h3>
+                    <p class="card-description">
+                        Konuşma analitiği, NLP ve üretici AI alanlarında liderlik ediyorum. 
+                        Analiz standartlarını oluşturuyor ve ürün vizyonuyla uyum sağlıyorum.
+                    </p>
+                </div>
+                <div class="about-card fade-in">
+                    <div class="card-icon">🌱</div>
+                    <h3 class="card-title">Doğa Tutkunu</h3>
+                    <p class="card-description">
+                        Kickbox, sinema, müzik, kamp, trekking, kano ve koşu tutkunu minimalist bir yaşam tarzı benimsiyorum. 
+                        Doğa sevgisi ve ayrımcılığa karşı duruşum beni tanımlıyor.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">Profesyonel Deneyim</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="company">SESTEK</h3>
+                        <p class="role">Conversational Analytics Product Lead</p>
+                        <p class="period">Güncel</p>
+                        <p class="card-description">
+                            Konuşma Analitiği Ürün Analizi takımının stratejik yönünü belirliyorum, 
+                            analiz standartlarını oluşturuyor ve ürün vizyonuyla uyum sağlıyorum.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="company">Emlakjet</h3>
+                        <p class="role">Senior Product Manager</p>
+                        <p class="period">Önceki</p>
+                        <p class="card-description">
+                            Organizasyonun Agile dönüşümünü katalize ettim. PropTech alanında ML, NLP ve 
+                            üretici AI uygulamalarına öncülük ettim. 6+ milyon kullanıcıya hizmet eden 
+                            platform yönettim ve %150 gelir büyümesi sağladım.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3 class="company">Navlungo</h3>
+                        <p class="role">Product Manager</p>
+                        <p class="period">Önceki</p>
+                        <p class="card-description">
+                            Dört kritik iş alanını yönettim. Küresel ship & shop hizmeti olan deliver.ist'in 
+                            konseptten lansmanına kadar tüm sürecini sadece 3 ayda tamamladım. 
+                            Operasyonları 3 kıtada 230 ülkeye genişlettim.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">Yetenekler & Sertifikalar</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3 class="skill-name">Product Strategy</h3>
+                    <p class="skill-level">Expert</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">AI & Machine Learning</h3>
+                    <p class="skill-level">Advanced</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">Data Analysis & BI</h3>
+                    <p class="skill-level">Advanced</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">SQL & Databases</h3>
+                    <p class="skill-level">Advanced</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">PMP Certified</h3>
+                    <p class="skill-level">Professional</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">Scrum Master (PSM)</h3>
+                    <p class="skill-level">Professional</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">Product Owner (PSPO)</h3>
+                    <p class="skill-level">Professional</p>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-name">UX Design</h3>
+                    <p class="skill-level">Advanced</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Yıllık Deneyim</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">230</div>
+                    <div class="stat-label">Ülkede Operasyon</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">6M+</div>
+                    <div class="stat-label">Platform Kullanıcısı</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">150%</div>
+                    <div class="stat-label">Gelir Büyümesi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="section-title">İletişime Geçin</h2>
+                <p class="hero-description">
+                    Yeni projeler, işbirlikleri veya sadece merhaba demek için benimle iletişime geçmekten çekinmeyin.
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:berkaypsy@gmail.com">berkaypsy@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+905424239930">+90 (542) 423 99 30</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Ankara, Türkiye</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Berkay Vuran. Tüm hakları saklıdır.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Multi Disciplinary Product Enthusiast</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
